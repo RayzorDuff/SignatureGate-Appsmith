@@ -4,5 +4,10 @@ SELECT
   signed_at,template_name,template_version,template_active,
   agreement_status AS status,signature_method,eligibility_basis
 FROM public.issue19_sacrament_release_agreement(
-  {{ this.params.member_id }}::uuid
+  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid
+)
+WHERE public.application_member_access(
+  {{ appsmith.user.email }},
+  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid,
+  false
 );

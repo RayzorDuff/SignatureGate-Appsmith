@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT storage_location_name\nFROM public.issue19_release_storage_locations(\n  {{ appsmith.user.email }},\n  NULLIF({{ this.params.member_id }}::text, '')::uuid,\n  NULLIF({{ this.params.practitioner_person_id }}::text, '')::uuid\n);",
+      "body": "SELECT storage_location_name\nFROM public.issue19_release_storage_locations(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid,\n  NULLIF(NULLIF({{ this.params.practitioner_person_id }}::text, ''), 'null')::uuid\n);\n",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [

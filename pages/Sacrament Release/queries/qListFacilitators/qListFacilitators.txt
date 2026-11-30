@@ -9,5 +9,5 @@ SELECT
   is_current_actor
 FROM public.issue19_release_practitioners(
   {{ appsmith.user.email }},
-  NULLIF({{ this.params.member_id }}::text, '')::uuid
+  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid
 );

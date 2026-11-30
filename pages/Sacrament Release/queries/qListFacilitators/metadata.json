@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "SELECT\n  practitioner_person_id AS member_id,\n  practitioner_person_id,\n  display_name,\n  first_name,\n  last_name,\n  account_email AS email,\n  legacy_member_id,\n  is_current_actor\nFROM public.issue19_release_practitioners(\n  {{ appsmith.user.email }},\n  NULLIF({{ this.params.member_id }}::text, '')::uuid\n);",
+      "body": "SELECT\n  practitioner_person_id AS member_id,\n  practitioner_person_id,\n  display_name,\n  first_name,\n  last_name,\n  account_email AS email,\n  legacy_member_id,\n  is_current_actor\nFROM public.issue19_release_practitioners(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid\n);\n",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
