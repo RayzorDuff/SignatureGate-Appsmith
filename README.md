@@ -48,3 +48,7 @@ Shared Test2 console work must follow `~/bin/test2-console-lock signaturegate`; 
 
 
 Former Participant contact correction requires the reviewed backend forward change `db/migrations/person_contact_reassignment.sql` from SignatureGate PR #32 before coordinated native testing. Existing Individual Profile controls allow a Document Reviewer to select/reassign a retained contact to a different active Participant with a reason. Other contact-maintenance actions stay disabled for an ended enrollment. Widget, datasource, action and navigation JS identities are preserved. Source tests exercise the saved bindings; one synthetic native correction remains required after the exclusive console/datasource validation sequence. No production schema change or Appsmith production promotion is implied.
+
+## Coordinated release 2026.12
+
+Prepared version: **1.3.0**. See [release notes](releases/v1.3.0/RELEASE_NOTES.md). Publication and tags require operator review. Application definitions retain the accepted production revision.
