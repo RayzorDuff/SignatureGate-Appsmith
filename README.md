@@ -1,6 +1,6 @@
 # SignatureGate-Appsmith
 
-Current version: **1.3.0**.
+Current version: **1.4.0**.
 
 SignatureGate-Appsmith is the maintained operator interface source for SignatureGate. It provides the screens that staff use to find participants and organizations, complete intake, manage agreements, review contributions and reconcile operational cash deposits.
 
