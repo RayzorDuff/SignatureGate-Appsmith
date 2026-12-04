@@ -1,54 +1,35 @@
-![](https://raw.githubusercontent.com/appsmithorg/appsmith/release/static/appsmith_logo_primary.png)
+# SignatureGate-Appsmith
 
-This app is built using Appsmith. Turn any datasource into an internal app in minutes. Appsmith lets you drag-and-drop components to build dashboards, write logic with JavaScript objects and connect to any API, database or GraphQL source.
+Current version: **1.3.0**.
 
-![](https://raw.githubusercontent.com/appsmithorg/appsmith/release/static/images/integrations.png)
+SignatureGate-Appsmith is the maintained operator interface source for SignatureGate. It provides the screens that staff use to find participants and organizations, complete intake, manage agreements, review contributions and reconcile operational cash deposits.
 
-### [Github](https://github.com/appsmithorg/appsmith) • [Docs](https://docs.appsmith.com/?utm_source=github&utm_medium=social&utm_content=appsmith_docs&utm_campaign=null&utm_term=appsmith_docs) • [Community](https://community.appsmith.com/) • [Tutorials](https://github.com/appsmithorg/appsmith/tree/update/readme#tutorials) • [Youtube](https://www.youtube.com/appsmith) • [Discord](https://discord.gg/rBTTVJp)
+This repository owns how those workflows are presented and connected in Appsmith. The companion [SignatureGate](https://github.com/RayzorDuff/SignatureGate) repository owns their shared domain rules, PostgreSQL schema and external workflow contracts, and packages the generated application export. Read its [User guide](https://github.com/RayzorDuff/SignatureGate/blob/main/docs/USER_GUIDE.md) for operator tasks; this repository focuses on UI source, configuration, validation and maintenance.
 
-##### You can visit the application using the below link
+## A connected administration interface
 
-###### [![](https://assets.appsmith.com/git-sync/Buttons.svg) ](https://appsmith.danks.store/applications/6aba2d8df6d579f05d9be929/pages/6aba2d8df6d579f05d9be93a) [![](https://assets.appsmith.com/git-sync/Buttons2.svg)](https://appsmith.danks.store/applications/6aba2d8df6d579f05d9be929/pages/6aba2d8df6d579f05d9be93a/edit)
+The interface presents Directory and Individual/Company Profiles, Participant and Contributor operations, practitioner assignment/storage scope, Intake, Agreement Templates, Cash Deposits, Reports, Audit Log and terminology administration. Configured display labels coexist with stable page and API identities.
 
-## Current v1.2.0 development checkpoint
+Permission-aware navigation helps staff reach authorized work, but menu visibility is not the security boundary. Canonical account, role, assignment and resource checks remain in the backend. A company, Contributor, Participant and staff appointment are distinct concepts; the UI must not collapse them because they share a contact value.
 
-Unified Intake is now the only enrollment page; the duplicate legacy page and seventeen unused partial-write/helper/upload actions are retired. Digital remains the default; explicit Create agreement later supports two contacts without email, retains practitioner assignment and creates no agreement/signing request or release eligibility. The full suite exercises 42 enrollment cases and real PostgreSQL 16.13 contention CI. Apply the updated backend atomic API before pulling the frontend; see [current rollout and focused validation](https://github.com/RayzorDuff/SignatureGate/blob/main/releases/v1.2.0/UNIFIED_INTAKE_VALIDATION.md). Production promotion and final packaging remain gated.
+Current interface behavior includes guarded request recovery, scoped agreement and inventory-location selection, anonymous contribution preservation and contribution/capacity reporting. A success message for enrollment, paper upload or deposit does not establish external signing, document review, inventory ownership or accounting completion. [SignatureGate's current contracts](https://github.com/RayzorDuff/SignatureGate/blob/main/docs/SPEC.md) define those boundaries.
 
-## Internal RootedOps API routing (Issue #5)
+## Source that preserves application identity
 
-Appsmith server-executed API actions targeting the **same RootedOps Docker deployment** should use private Docker DNS, not the publicly routed `https://*.danks.store` gateway. In the Appsmith datasource editor, configure the existing `N8N` REST API datasource base URL as **`http://n8n:5678`** (no `/webhook` suffix). Existing action paths such as `/webhook/signaturegate/documenso/templates` must remain unchanged. Confirm the actual Appsmith container can resolve `n8n` and reach port 5678 before changing the deployed datasource. This is an internal HTTP hop within the trusted Docker network; do not expose the service port publicly.
+Appsmith Git source stores pages, queries, JS collections, widgets and native identity metadata. Shared navigation and labels have deliberate source registries and generators. Both saved/published behavior, startup declarations and datasource aliases matter; replacing a page or wholesale merging a divergent development application can lose more than its visible layout.
 
-**Git Sync limitation:** `datasources/N8N.json` contains the datasource identity only; its connection URL and credentials are not versioned in this repository. Fetching or checking out this branch **does not update the actual datasource base URL**. Configure and verify the connection separately in the corresponding deployed Appsmith instance, after backing up its saved datasource configuration. Avoid altering REST API action paths or adding unsupported datasource fields to Git to work around this limitation.
+The synchronized backend package is generated from two reviewed exact commits: UI source and the approved production descriptor baseline. The provenance record explains the artifact's origin. Saved database hosts, credentials and actual deployed revision remain private Appsmith state, not facts proved by a descriptor or Git checkout.
 
-Apply the same principle to server-executed NocoDB calls where verified reachable: `http://nocodb:8080`. Preserve browser navigation, public QR/links, external webhook ingress, Google/OAuth callbacks, and third-party URLs. Never direct a production Appsmith instance to a test/test2 service or merge the divergent `master` and `chatgpt_development` applications wholesale. Treat `NocoDB danks.store public` as needing per-action classification, not an automatic blanket replacement. See SignatureGate #29 and MushroomProcess #110 for the wider integration audit.
+These documentation changes do not alter runtime source, regenerate the packaged export or repin provenance. A later documentation-only HEAD need not replace the source commit recorded for identical released runtime definitions.
 
-### Auditing all RootedOps services
+## Get started
 
-The tracked `config/internal_service_routing.json` defines desired non-secret internal endpoints for n8n, NocoDB, Listmonk, Documenso and ERPNext. Run:
+Use [Getting started](GETTING_STARTED.md) to choose a source-review or isolated application path. [INSTALL](INSTALL.md) explains Appsmith Git/import setup and its backend prerequisites. A separately installed Appsmith service is required; this repository is not a standalone application server or infrastructure installer.
 
-```sh
-python3 scripts/check_internal_service_routing.py
-python3 scripts/check_internal_service_routing.py --json
-```
+[Development](docs/DEVELOPMENT.md) covers the locked local checks and source-generation workflow. [Operations](docs/OPERATIONS.md) covers private datasources and identity-preserving promotion. [RootedOps](https://github.com/RayzorDuff/RootedOps) owns shared hosting, routing, backup and recovery.
 
-The script reads the actual action metadata on the checked-out branch and identifies `N8N`-backed API actions, deliberately leaves the separate `NocoDB danks.store public` datasource for review, and does not expose secrets or modify any Appsmith environment. Follow the two separately maintained branches; no cross-branch merge is needed.
+Start from the [documentation index](docs/README.md) for current maintenance guidance, [Contributing](CONTRIBUTING.md) and [AGENTS](AGENTS.md) for changes, and the root [Changelog](CHANGELOG.md) and [release index](releases/README.md) for milestones. Original planning and acceptance records are indexed at greater depth rather than competing with current instructions.
 
-**Appsmith rollout requirement:** From the specific Appsmith deployment, back up the saved datasource; verify Docker DNS and connectivity to each destination from its **actual calling container**. In the Appsmith datasource editor set the existing `N8N` base URL to `http://n8n:5678` and test an existing webhook action without changing its path. Set `NocoDB danks.store` to `http://nocodb:8080` only after its actions and dependency on existing credentials have been reviewed. Do not automatically modify `NocoDB danks.store public`. The Listmonk, Documenso and ERPNext addresses are tracked for the n8n / RootedOps workflow integration, **not** as newly invented Appsmith datasources. Their own n8n workflows and deployed credentials must be audited separately.
+## License and dependencies
 
-**Git Sync alone cannot apply these stored datasource base URLs.** The manifest and audit tool establish a reviewable source of truth, not an Appsmith API-driven reconciler. A fully automated deployment still requires a tested, authenticated deployment integration that updates Appsmith's saved datasource configuration without overriding credentials; none is included here.
-
-
-The routing inventory now reads Git Sync's root-level `pluginType` and includes the database action count. An empty API inventory, unreadable metadata, conflicting plugin types or an unreviewed database alias fails the check. `INTERNAL_API` describes a desired route only; every result explicitly reports `live_binding_verified: false`.
-
-The `test_database_contracts` entry records the shared Test2 requirement for the existing `signaturegate-postgres-test` identity: database `signaturegate_test` and restricted login `signaturegate_test_app`. It contains no password and does not alter the saved datasource. Verify its host against the target deployment privately, preserve the datasource ID/Git Sync identity, and keep owner-only fixture/DDL checks separate from ordinary Appsmith behavior. Do not grant the app owner or superuser permissions to make a regression suite pass.
-
-Before executing application actions, review the saved datasource binding in the target Appsmith instance. After verifying that destination, use a temporary read-only diagnostic query to confirm `current_database()`, `current_user` and `server_version`, and inspect the current role's superuser/role-creation/database-creation/inheritance/replication/RLS-bypass flags. All six flags must be false for the Test2 app principal. Passing a source inventory cannot establish those live facts. Restored API destinations may still target production: preserve Header Auth, do not execute external actions until their actual destinations and test mode are verified, and leave the separate public NocoDB alias under review.
-
-Shared Test2 console work must follow `~/bin/test2-console-lock signaturegate`; stop when unavailable and exit the locking shell to release it. Do not type into Commerce's occupied console, bypass the lock, take over its Screen session or change shared Appsmith/n8n services or environment without coordination.
-
-
-Former Participant contact correction requires the reviewed backend forward change `db/migrations/person_contact_reassignment.sql` from SignatureGate PR #32 before coordinated native testing. Existing Individual Profile controls allow a Document Reviewer to select/reassign a retained contact to a different active Participant with a reason. Other contact-maintenance actions stay disabled for an ended enrollment. Widget, datasource, action and navigation JS identities are preserved. Source tests exercise the saved bindings; one synthetic native correction remains required after the exclusive console/datasource validation sequence. No production schema change or Appsmith production promotion is implied.
-
-## Coordinated release 2026.12
-
-Prepared version: **1.3.0**. See [release notes](releases/v1.3.0/RELEASE_NOTES.md). Publication and tags require operator review. Application definitions retain the accepted production revision.
+The interface depends on Appsmith and the compatible SignatureGate backend. The repository has no standalone license file at this baseline; use the project's SignatureGate GPL licensing context and obtain clarification before treating an absent UI-specific notice as a different license grant. Third-party tools retain their own terms.

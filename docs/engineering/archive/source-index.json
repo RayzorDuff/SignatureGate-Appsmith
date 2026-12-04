@@ -1,0 +1,136 @@
+{
+  "source_baseline": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+  "records": [
+    {
+      "original_path": "README.md",
+      "archived_path": "docs/engineering/archive/source/README.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "a5d5e91b2b465a370f53cd976e5573b54540247ac4d4399f0f67a56d7f7d52c1",
+      "bytes": 8383,
+      "preserved_sections": [
+        "[Github](https://github.com/appsmithorg/appsmith) \u2022 [Docs](https://docs.appsmith.com/?utm_source=github&utm_medium=social&utm_content=appsmith_docs&utm_campaign=null&utm_term=appsmith_docs) \u2022 [Community](https://community.appsmith.com/) \u2022 [Tutorials](https://github.com/appsmithorg/appsmith/tree/update/readme#tutorials) \u2022 [Youtube](https://www.youtube.com/appsmith) \u2022 [Discord](https://discord.gg/rBTTVJp)",
+        "You can visit the application using the below link",
+        "[![](https://assets.appsmith.com/git-sync/Buttons.svg) ](https://appsmith.danks.store/applications/6aba2d8df6d579f05d9be929/pages/6aba2d8df6d579f05d9be93a) [![](https://assets.appsmith.com/git-sync/Buttons2.svg)](https://appsmith.danks.store/applications/6aba2d8df6d579f05d9be929/pages/6aba2d8df6d579f05d9be93a/edit)",
+        "Current v1.2.0 development checkpoint",
+        "Internal RootedOps API routing (Issue #5)",
+        "Auditing all RootedOps services",
+        "Coordinated release 2026.12"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "docs/INTAKE_PARITY.md",
+      "archived_path": "docs/engineering/archive/source/docs/INTAKE_PARITY.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "06448ff30939402e4c9f676930921d2237ee6c0a7611b67c260514bb56533143",
+      "bytes": 3633,
+      "preserved_sections": [
+        "Unified Intake and legacy retirement"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "docs/INTERNAL_SERVICE_ROUTING.md",
+      "archived_path": "docs/engineering/archive/source/docs/INTERNAL_SERVICE_ROUTING.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "6f7e010ae89439d927ae7e9b0139710ba68ba2897695727f47aa7cf7f3509a48",
+      "bytes": 2370,
+      "preserved_sections": [
+        "Internal service routing (SignatureGate-Appsmith #5)",
+        "Appsmith n8n datasource",
+        "Safety checks"
+      ],
+      "current_guide": "docs/OPERATIONS.md"
+    },
+    {
+      "original_path": "docs/PARTICIPANT_AGREEMENTS.md",
+      "archived_path": "docs/engineering/archive/source/docs/PARTICIPANT_AGREEMENTS.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "ab13bb5b5526715a5f00a157f2a5cb4b395e23e6f68e88687ed878ac50b4f041",
+      "bytes": 4350,
+      "preserved_sections": [
+        "Agreement creation after deferred Intake"
+      ],
+      "current_guide": "docs/OPERATIONS.md"
+    },
+    {
+      "original_path": "docs/REPORTING.md",
+      "archived_path": "docs/engineering/archive/source/docs/REPORTING.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "c9db888f96a421bd7c5291cc940cbd3e0a724959734f0145192b4290de915b6a",
+      "bytes": 5024,
+      "preserved_sections": [
+        "Reporting definitions and development validation",
+        "Automated coverage",
+        "Focused deployed observation"
+      ],
+      "current_guide": "docs/ARCHITECTURE.md"
+    },
+    {
+      "original_path": "docs/V120_PRODUCTION_CANDIDATE.md",
+      "archived_path": "docs/engineering/archive/source/docs/V120_PRODUCTION_CANDIDATE.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "ebbd1613f64dcfc51532e6857016902a6d373bd4e1e4ce0ca3343c4ee38ecbd0",
+      "bytes": 3410,
+      "preserved_sections": [
+        "v1.2.0 production candidate \u2014 review only"
+      ],
+      "current_guide": "docs/OPERATIONS.md"
+    },
+    {
+      "original_path": "navigation/README.md",
+      "archived_path": "docs/engineering/archive/source/navigation/README.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "ac7294410ad4603718af4e125b94bed29962c28f80b7f27c096ff723ad882c5e",
+      "bytes": 6556,
+      "preserved_sections": [
+        "Generated navigation and persistent identities"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "releases/first-release/RELEASE_NOTES.md",
+      "archived_path": "docs/engineering/archive/source/releases/first-release/RELEASE_NOTES.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "38291dd65feba68530bb14ab3cdac0a171e71fd6b7660451a6469ff55a955865",
+      "bytes": 12797,
+      "preserved_sections": [
+        "First SignatureGate-Appsmith release \u2014 draft",
+        "Application behavior",
+        "Required environment and promotion order",
+        "Current candidate checkpoint \u2014 November 10, 2026",
+        "Remaining release gates",
+        "Final provenance checklist",
+        "Interrupted Intake handling",
+        "Atomic active Intake candidate",
+        "Remaining terminology controls",
+        "Deferred agreement parity",
+        "Single Intake entry",
+        "PostgreSQL 16 evidence"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "releases/v1.3.0/RELEASE_NOTES.md",
+      "archived_path": "docs/engineering/archive/source/releases/v1.3.0/RELEASE_NOTES.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "7696033d8995b461b0ad130f7503d932c02cf46bdaf2445a7b04b32f50f818da",
+      "bytes": 1316,
+      "preserved_sections": [
+        "SignatureGate-Appsmith 1.3.0"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "tests/README.md",
+      "archived_path": "docs/engineering/archive/source/tests/README.md",
+      "source_commit": "cf27467b10e0b6dcf25dbba8f788b8007cc00000",
+      "sha256": "676e9814c789467638938e86e7873191515e4cd5e02594b8826bdcf5376af170",
+      "bytes": 4067,
+      "preserved_sections": [
+        "Reproducible development checks"
+      ],
+      "current_guide": "docs/README.md"
+    }
+  ]
+}

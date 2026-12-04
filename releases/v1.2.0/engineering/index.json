@@ -1,0 +1,21 @@
+{
+  "source_revision": "809f1b8e23f228f671873e6d8752e208d52a3d9a",
+  "tag": "v1.2.0",
+  "original_tree": "0787930c60f399a51e7a971cf22edcb71e71fe08",
+  "records": [
+    {
+      "original_path": "releases/v1.2.0/PAPER_UPLOAD_ASSIGNMENT_PREFLIGHT.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PAPER_UPLOAD_ASSIGNMENT_PREFLIGHT.md",
+      "source_commit": "809f1b8e23f228f671873e6d8752e208d52a3d9a",
+      "sha256": "90e9eb0e2c519ce66e35fe3f8e1ea1872adcb86fe8d381b74c52a75dc292a349",
+      "bytes": 4566
+    },
+    {
+      "original_path": "releases/v1.2.0/README.md",
+      "archived_path": "releases/v1.2.0/engineering/source/README.md",
+      "source_commit": "809f1b8e23f228f671873e6d8752e208d52a3d9a",
+      "sha256": "bc223e178528eb740f6c65b6976ab88b6411216c0f230b81dbd158619119f5a5",
+      "bytes": 2900
+    }
+  ]
+}
