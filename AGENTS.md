@@ -1,5 +1,9 @@
 # SignatureGate-Appsmith development instructions
 
+## Integration architecture (normative)
+
+Follow the [RootedOps integration architecture specification](https://github.com/RayzorDuff/RootedOps/blob/main/docs/engineering/specifications/integration-architecture.md) for all new or materially changed integrations. External means an independent application even on the same host (including ERPNext and WordPress/WooCommerce). Appsmith uses guarded owning-database operations internally; external business orchestration defaults to n8n. Preserve durable domain state, native application logic, authorization and idempotency. New standalone cross-application workers/timers or bypasses require documented justification and explicit operator approval before implementation. Specialized hardware/infrastructure workers remain appropriate. Provide remotely accessible correlated diagnostics and safe resume; use configurable authenticated API boundaries. Existing drift is tracked in [RootedOps #293](https://github.com/RayzorDuff/RootedOps/issues/293); do not undertake unapproved migrations or production changes.
+
 ## Scope and source
 
 SignatureGate-Appsmith owns UI pages/actions/widgets, navigation registries, descriptor identity and UI tests. SignatureGate owns domain/schema/workflows and generated packaging; RootedOps owns infrastructure/recovery. Do not duplicate the backend user guide.
