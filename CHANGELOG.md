@@ -4,6 +4,8 @@ UI-specific milestones are summarized here. Shared domain history belongs to [Si
 
 ## [Unreleased]
 
+- Show the release unit in Sacrament Release and record a selected fresh or freezer tray as one whole `tray` unit; round measured weights to whole grams (SignatureGate #61).
+
 ## [v1.4.0] - 2026-12-03
 
 - Replace the generic Appsmith/development-checkpoint landing page with current project, setup, source/configuration, maintenance and developer guidance.

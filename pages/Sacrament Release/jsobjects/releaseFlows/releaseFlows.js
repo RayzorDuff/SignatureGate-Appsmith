@@ -165,7 +165,8 @@ export default {
         return;
       }
       const quantity = 1;
-      const unit = "g";
+      // A tray is indivisible: one whole "tray" unit. Packaged releases are unchanged.
+      const unit = product.unit === "tray" ? "tray" : "g";
       await apiMarkProductShipped.run();
       showAlert(`Shipped: ${product.mushroomprocess_product_id}`, "success");
       const ins = await qCreateRelease.run({
@@ -175,7 +176,8 @@ export default {
         item_name: product.item_name || release_type,
         quantity,
         unit,
-        net_weight_g: String(product.net_weight_g || "").replace(/[a-zA-Z]+$/, "") || null,
+        // Measured weights can be fractional; the release column is a whole number of grams.
+        net_weight_g: Math.round(parseFloat(product.net_weight_g)) || null,
         strain: product.strain || null,
         practitioner_person_id,
         storage_location_name,
