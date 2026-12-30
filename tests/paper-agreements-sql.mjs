@@ -6,7 +6,9 @@ const sql=file=>fs.readFileSync(file,'utf8').replace(/^\\.*$/gm,'');
 try{
  await db.exec(sql(schemaPath));
  const backend=new URL('../../SignatureGate/',import.meta.url);
- const migration=sql(new URL('db/migrations/paper_agreement_upload.sql',backend));
+ // Current backends archive released migrations by version; older pinned backends keep them flat.
+ const migrationUrl=name=>[`db/migrations/archive/v1.2.0/${name}`,`db/migrations/${name}`].map(file=>new URL(file,backend)).find(file=>fs.existsSync(file));
+ const migration=sql(migrationUrl('paper_agreement_upload.sql'));
  await db.exec(migration);await db.exec(migration);
  // Preserve a real legacy reservation across the new migration, including its original hash.
  const actor=(await db.query("INSERT INTO public.people(display_name) VALUES('Synthetic Legacy Storage Staff') RETURNING person_id")).rows[0].person_id;
@@ -19,7 +21,7 @@ try{
  const payload=JSON.stringify({member_id:member,practitioner_person_id:actor,files:[{name:'synthetic.pdf',mimeType:'application/pdf',data:'JVBERi0xLjQgc3ludGhldGlj'}]});
  await db.query("SELECT public.application_begin_paper_upload('legacy-storage-staff@example.invalid',$1,$2::jsonb)",[request,payload]);
  const prior=(await db.query('SELECT payload_sha256,status,member_agreement_id FROM public.paper_agreement_upload_requests WHERE request_id=$1',[request])).rows[0];
- const storage=sql(new URL('db/migrations/paper_evidence_storage.sql',backend));await db.exec(storage);await db.exec(storage);
+ const storage=sql(migrationUrl('paper_evidence_storage.sql'));await db.exec(storage);await db.exec(storage);
  assert.deepEqual((await db.query('SELECT payload_sha256,status,member_agreement_id FROM public.paper_agreement_upload_requests WHERE request_id=$1',[request])).rows[0],prior);
  assert.equal((await db.query("SELECT public.application_begin_paper_upload('legacy-storage-staff@example.invalid',$1,$2::jsonb) AS receipt",[request,payload])).rows[0].receipt.proceed,false);
 

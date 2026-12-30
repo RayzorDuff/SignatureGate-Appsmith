@@ -169,21 +169,34 @@ export default {
       const unit = product.unit === "tray" ? "tray" : "g";
       await apiMarkProductShipped.run();
       showAlert(`Shipped: ${product.mushroomprocess_product_id}`, "success");
-      const ins = await qCreateRelease.run({
-        member_id,
-        member_agreement_id: gateRow?.member_agreement_id || null,
-        mushroomprocess_product_id: product.mushroomprocess_product_id,
-        item_name: product.item_name || release_type,
-        quantity,
-        unit,
-        // Measured weights can be fractional; the release column is a whole number of grams.
-        net_weight_g: Math.round(parseFloat(product.net_weight_g)) || null,
-        strain: product.strain || null,
-        practitioner_person_id,
-        storage_location_name,
-        override_reason: reviewerOverride ? notes : null,
-        notes
-      });
+      let ins;
+      try {
+        ins = await qCreateRelease.run({
+          member_id,
+          member_agreement_id: gateRow?.member_agreement_id || null,
+          mushroomprocess_product_id: product.mushroomprocess_product_id,
+          item_name: product.item_name || release_type,
+          quantity,
+          unit,
+          // Measured weights can be fractional; the release column is a whole number of grams.
+          net_weight_g: Math.round(parseFloat(product.net_weight_g)) || null,
+          strain: product.strain || null,
+          practitioner_person_id,
+          storage_location_name,
+          override_reason: reviewerOverride ? notes : null,
+          notes
+        });
+      } catch (error) {
+        // The product has already left inventory. A failed call does not prove the record was not
+        // written, so nothing is reversed or retried automatically.
+        await releaseFlows.auditLog("release.record_failed", "member", member_id, {
+          mushroomprocess_product_id: product.mushroomprocess_product_id,
+          storage_location_name,
+          error: String(error?.message || error)
+        });
+        showAlert(`${product.mushroomprocess_product_id} was marked Shipped but its release was not confirmed. Do not retry. Ask a document reviewer to check this Participant's releases and recover it.`, "error");
+        throw error;
+      }
       const releaseId = ins?.[0]?.release_id || ins?.release_id || "";
       showAlert(`Sacrament release recorded: ${releaseId || "ok"}`, "success");
       await apiListAvailableProducts.run();
