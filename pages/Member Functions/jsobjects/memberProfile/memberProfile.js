@@ -616,6 +616,14 @@ export default {
 			return;
 		}
 
+		// The table can be stale. Voiding twice would return a re-released product to stock.
+		await qMemberReleases.run();
+		const current = (qMemberReleases.data || []).find(row => row.release_id === voidReleaseId);
+		if (!current || current.status === "voided") {
+			showAlert("This release is already voided or no longer listed. Nothing was changed.", "warning");
+			return;
+		}
+
 		showAlert("Voiding: " + voidReleaseId, "success");
 
 		if (voidReleaseType === "sacrament_release") {
@@ -624,13 +632,17 @@ export default {
 				return;
 			}
 
-			await apiMarkProductUnShipped.run({
+			const unshipped = await apiMarkProductUnShipped.run({
 				airtable_record_id: airtableRecordId,
 				mushroomprocess_product_id: mushroomProcessId,
 				storage_location_name: storageLocationName
 			});
 
-			showAlert("Release product returned to storage location, " + storageLocationName, "success");
+			if (unshipped?.restocked === false) {
+				showAlert("Inventory was not moved: the product is no longer marked Shipped. Check its location in MushroomProcess.", "warning");
+			} else {
+				showAlert("Release product returned to storage location, " + storageLocationName, "success");
+			}
 		}
 
 		const voided = await qVoidRelease.run({
