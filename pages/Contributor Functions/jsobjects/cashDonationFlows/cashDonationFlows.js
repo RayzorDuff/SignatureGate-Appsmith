@@ -138,7 +138,7 @@ export default {
     const email = String(appsmith.user?.email || "").trim().toLowerCase();
     if (!email || String(actor?.email || "").trim().toLowerCase() !== email || actor?.is_donations_reviewer !== true ||
         (enroll && (actor?.is_document_reviewer !== true || actor?.is_directory_manager !== true))) {
-      showAlert(enroll ? "Participant enrollment requires Directory Manager, Document Reviewer and Donations Reviewer permissions."
+      showAlert(enroll ? navigationLabels.text("Participant enrollment requires Directory Manager, Document Reviewer and Donations Reviewer permissions.")
         : "Donations Reviewer permission is required.", "error");
       return false;
     }
@@ -182,7 +182,7 @@ export default {
     const choice = selDonationMember.selectedOptionValue;
     if (!choice || choice === "__anonymous__") { showAlert(navigationLabels.text("Select an existing party or a new contributor type."),"warning"); return; }
     return this.runReviewWrite(qLinkDonationToMember,{donation_id:donation.donation_id,contributor_choice:choice,review_notes:notes},
-      choice.startsWith("__new_") ? "Contributor created and donation assigned." : "Donation assigned to contributor.");
+      navigationLabels.text(choice.startsWith("__new_") ? "Contributor created and donation assigned." : "Donation assigned to Contributor."));
   },
 
 	async submitDonation() {
@@ -231,7 +231,7 @@ export default {
 			showAlert(
 				isAnonymous
 					? "Anonymous cash donation recorded (pending review)."
-					: "Contributor cash donation recorded (pending review).",
+					: navigationLabels.text("Contributor cash donation recorded (pending review)."),
 				"success"
 			);
       }
@@ -309,7 +309,7 @@ export default {
       showAlert("Select an unresolved Givebutter donation.","warning"); return;
     }
     return this.runReviewWrite(qCreateMemberFromDonation,{donation_id:donation.donation_id,review_notes:String(inpDonationNotes.text || "").trim(),subscribe_to_mailing_list:chkGivebutterSubscribeListmonk.isChecked === true},
-      "Participant and linked contributor created.",true,async record => {
+      navigationLabels.text("Participant and linked Contributor created."),true,async record => {
         await navigateTo("Member Functions",{member_id:record.member_id},"SAME_WINDOW");
       });
   },

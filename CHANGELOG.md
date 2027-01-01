@@ -4,6 +4,8 @@ UI-specific milestones are summarized here. Shared domain history belongs to [Si
 
 ## [Unreleased]
 
+- Intake, donation and recovery messages now use the organization's configured words (SignatureGate #20). A test scans every alert for unformatted terms.
+
 ## [v1.4.0] - 2026-12-03
 
 - Replace the generic Appsmith/development-checkpoint landing page with current project, setup, source/configuration, maintenance and developer guidance.
