@@ -194,7 +194,7 @@ export default {
           storage_location_name,
           error: String(error?.message || error)
         });
-        showAlert(`${product.mushroomprocess_product_id} was marked Shipped but its release was not confirmed. Do not retry. Ask a document reviewer to check this Participant's releases and recover it.`, "error");
+        showAlert(navigationLabels.text(`${product.mushroomprocess_product_id} was marked Shipped but its release was not confirmed. Do not retry. Ask a document reviewer to check this Participant's releases and recover it.`), "error");
         throw error;
       }
       const releaseId = ins?.[0]?.release_id || ins?.release_id || "";
