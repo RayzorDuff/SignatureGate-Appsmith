@@ -4,6 +4,10 @@ UI-specific milestones are summarized here. Shared domain history belongs to [Si
 
 ## [Unreleased]
 
+- SignatureGate #61 safety: surface a shipped-but-unrecorded release without retrying, refuse to restock from a stale or already voided release row, report a skipped restock, and point the Intake and paper SQL tests at the archived migration paths (older flat layouts still work).
+- Show the release unit in Sacrament Release and record a selected fresh or freezer tray as one whole `tray` unit; round measured weights to whole grams (SignatureGate #61).
+- Intake, donation and recovery messages now use the organization's configured words (SignatureGate #20). A test scans every alert for unformatted terms.
+
 ## [v1.4.0] - 2026-12-03
 
 - Replace the generic Appsmith/development-checkpoint landing page with current project, setup, source/configuration, maintenance and developer guidance.

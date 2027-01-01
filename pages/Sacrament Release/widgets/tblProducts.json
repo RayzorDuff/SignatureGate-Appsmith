@@ -35,6 +35,7 @@
     "airtable_record_id",
     "mushroomprocess_product_id",
     "item_name",
+    "release_form",
     "strain",
     "net_weight_g",
     "unit",
@@ -102,6 +103,9 @@
     },
     {
       "key": "boxShadow"
+    },
+    {
+      "key": "primaryColumns.release_form.computedValue"
     }
   ],
   "dynamicPropertyPathList": [
@@ -435,6 +439,40 @@
       "label": "Unit",
       "notation": "standard",
       "originalId": "unit",
+      "sticky": "",
+      "textColor": "",
+      "textSize": "0.875rem",
+      "thousandSeparator": true,
+      "validation": {},
+      "verticalAlignment": "CENTER",
+      "width": 150
+    },
+    "release_form": {
+      "alias": "release_form",
+      "allowCellWrapping": false,
+      "allowSameOptionsInNewRow": true,
+      "cellBackground": "",
+      "columnType": "text",
+      "computedValue": "{{(() => { const tableData = tblProducts.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (({ fresh_tray: \"Entire fresh tray\", freezer_tray: \"Entire freezer tray\" })[currentRow[\"release_form\"]] || \"Package\")) : [] })()}}",
+      "currencyCode": "USD",
+      "decimals": 0,
+      "enableFilter": true,
+      "enableSort": true,
+      "fontStyle": "",
+      "horizontalAlignment": "LEFT",
+      "id": "release_form",
+      "index": 9,
+      "isCellEditable": false,
+      "isCellVisible": true,
+      "isDerived": false,
+      "isDisabled": false,
+      "isDiscardVisible": true,
+      "isEditable": false,
+      "isSaveVisible": true,
+      "isVisible": true,
+      "label": "Release unit",
+      "notation": "standard",
+      "originalId": "release_form",
       "sticky": "",
       "textColor": "",
       "textSize": "0.875rem",

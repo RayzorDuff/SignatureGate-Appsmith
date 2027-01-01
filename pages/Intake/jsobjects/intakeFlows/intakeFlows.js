@@ -167,7 +167,7 @@ export default {
       // Paper is an enrollment with a deferred agreement; the document is saved after the atomic enrollment.
       if (delivery !== "Digital") { agreementType = null; agreementTemplate = null; }
       if (delivery === "Paper" && this.paperUploadBlocked(submissionOwner)) {
-        showAlert("An earlier paper upload request belongs to this account. Review its saved receipt in Participant Functions before another Intake.","warning"); return;
+        showAlert(navigationLabels.text("An earlier paper upload request belongs to this account. Review its saved receipt in Participant Functions before another Intake."),"warning"); return;
       }
     }
 
@@ -288,7 +288,7 @@ export default {
       if(saved) {
         try {await this.checkpoint(submissionOwner,{state:appsmith.store.paper_upload_checkpoint?.owner === submissionOwner && appsmith.store.paper_upload_checkpoint?.state === "uncertain" ? "paper_upload_uncertain" : "needs_review",phase});} catch(checkpointError) { /* Keep the original owner-scoped uncertainty marker. */ }
       }
-      showAlert(saved ? "Intake stopped with a committed enrollment or uncertain response during "+phase+". Check the saved Intake receipt and any paper upload receipt in Participant Functions; do not submit another intake or resend the file." : "Intake could not complete during "+phase+". Check details before retrying.",saved ? "warning" : "error");
+      showAlert(navigationLabels.text(saved ? "Intake stopped with a committed enrollment or uncertain response during "+phase+". Check the saved Intake receipt and any paper upload receipt in Participant Functions; do not submit another intake or resend the file." : "Intake could not complete during "+phase+". Check details before retrying."),saved ? "warning" : "error");
       return null;
     }
   },
@@ -315,7 +315,7 @@ export default {
           if(savedPaper?.owner===owner && savedPaper.request_id===existing.paper_request_id) await storeValue("paper_upload_checkpoint",{...savedPaper,state:"committed"},true);
           showAlert("Enrollment and paper upload are committed. Agreement awaits reviewer approval; no document was resent.","success");
         } else {
-          showAlert("Enrollment committed, but paper storage is unresolved. Inspect the saved paper upload in Participant Functions; do not resend the document.","warning");
+          showAlert(navigationLabels.text("Enrollment committed, but paper storage is unresolved. Inspect the saved paper upload in Participant Functions; do not resend the document."),"warning");
         }
       } else showAlert("The enrollment transaction committed. Review the existing identity and agreement status. No enrollment or signing request was replayed.","info");
       return receipt;
