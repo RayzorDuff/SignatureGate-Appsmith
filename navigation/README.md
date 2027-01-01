@@ -10,6 +10,15 @@ The generator preserves native metadata extensions, function argument defaults a
 
 The operator's recreation checkpoint `3763b0a` preserved new Directory objects, but saved `initialize` as Manual and `label` as On page load. The subsequent correction changes those modes while keeping the recreated identities. Directory's recreated `directoryFlows.load` omits `clientSideExecution` and per-function async metadata; the operator reports the table loads. These fields are not mandatory source acceptance assertions. Preserve native metadata already present elsewhere rather than stripping or requiring it.
 
+## Add a page to the menu
+
+1. Create the page under `pages/` and list it in `application.json`.
+2. Give it one place in `registry.json`: a group's `items` with its `permission`, `contextPages` if it opens from a selected record, or `unlistedPages` if it has no menu entry. Use `unlistedPages` until its backend is accepted.
+3. Run `python3 scripts/generate-navigation.py`, then the checks below.
+4. Keep the page's own permission check. Hiding a menu item does not protect a page opened by its address.
+
+Do not rename an existing page: its name is its address, and saved links depend on it. Change the menu `label` instead.
+
 Checks:
 
 ```bash

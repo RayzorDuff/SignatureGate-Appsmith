@@ -1,0 +1,1 @@
+SELECT public.application_record_appointment_attendance({{ appsmith.user?.email || '' }}::text,{{ this.params.appointment_id }}::uuid,{{ this.params.attendance || null }}::text) AS changed;

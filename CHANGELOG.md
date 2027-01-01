@@ -4,6 +4,8 @@ UI-specific milestones are summarized here. Shared domain history belongs to [Si
 
 ## [Unreleased]
 
+- Draft Appointments page (SignatureGate #50), not in the menu. It needs the SignatureGate `appointment_history` migration.
+
 ## [v1.4.0] - 2026-12-03
 
 - Replace the generic Appsmith/development-checkpoint landing page with current project, setup, source/configuration, maintenance and developer guidance.

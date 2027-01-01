@@ -1,0 +1,63 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 103,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "isVisible"
+    },
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ appsmith.store.appointment_busy === true || !tblStaffAppointments.selectedRow?.can_record_attendance || !selAttendance.selectedOptionValue }}",
+  "isLoading": false,
+  "isVisible": "{{ appointmentFlows.isStaff() }}",
+  "key": "btnRecordAttendance",
+  "leftColumn": 25,
+  "minWidth": 120,
+  "mobileBottomRow": 115,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 64,
+  "mobileTopRow": 111,
+  "needsErrorInfo": false,
+  "onClick": "{{ appointmentFlows.recordAttendance() }}",
+  "originalBottomRow": 103,
+  "originalTopRow": 99,
+  "parentColumnSpace": 10.25,
+  "parentId": "0",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 40,
+  "text": "Save attendance",
+  "topRow": 99,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "btnRecordAttendance",
+  "widgetName": "btnRecordAttendance"
+}

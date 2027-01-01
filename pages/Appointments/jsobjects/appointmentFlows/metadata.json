@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "69546c483d3106150e1d4549_31a9afab-b7a4-4b88-ab7c-2c55339d48da",
+  "id": "Appointments_appointmentFlows",
+  "unpublishedCollection": {
+    "name": "appointmentFlows",
+    "pageId": "Appointments",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

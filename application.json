@@ -89,6 +89,10 @@
     {
       "id": "Cash Deposits",
       "isDefault": false
+    },
+    {
+      "id": "Appointments",
+      "isDefault": false
     }
   ],
   "staticUrlSettings": {
