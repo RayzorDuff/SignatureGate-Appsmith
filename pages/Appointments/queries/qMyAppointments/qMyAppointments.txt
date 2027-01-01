@@ -1,0 +1,1 @@
+SELECT * FROM public.application_my_appointments({{ appsmith.user?.email || '' }}::text);

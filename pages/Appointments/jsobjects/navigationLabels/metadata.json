@@ -1,0 +1,11 @@
+{
+  "id": "Appointments_navigationLabels",
+  "unpublishedCollection": {
+    "name": "navigationLabels",
+    "pageId": "Appointments",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  },
+  "gitSyncId": "69546c483d3106150e1d4549_16c32c16-8b1f-4b3d-b9fa-2e68c8f51595"
+}
