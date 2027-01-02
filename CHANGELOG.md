@@ -4,6 +4,8 @@ UI-specific milestones are summarized here. Shared domain history belongs to [Si
 
 ## [Unreleased]
 
+- CI: a newer push cancels the older pull request run (RootedOps #463).
+
 ## [v1.4.0] - 2026-12-03
 
 - Replace the generic Appsmith/development-checkpoint landing page with current project, setup, source/configuration, maintenance and developer guidance.
